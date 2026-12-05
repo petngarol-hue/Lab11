@@ -12,6 +12,7 @@ class Controller:
     def handle_calcola(self, e):
         """Callback per il bottone 'Calcola tratte'."""
         year = self._view.txt_anno.value
+
         try:
             year_n = int(year)
         except (ValueError, TypeError):
@@ -34,10 +35,16 @@ class Controller:
 
         nodes = self._model.get_nodes()
         if nodes is not None:
+            count = 0
             for n in nodes:
                 # n è un oggetto Stazione
+
                 grado = self._model.get_num_neighbors(n)
-                self._view.lista_visualizzazione.controls.append(ft.Text(f"{n} -- {grado} vicini."))
+                if grado is not  None:
+
+                    count += 1
+                    self._view.lista_visualizzazione.controls.append(ft.Text(f"{count}) ,{n} -- {grado} vicini."))
+
 
         # abilita dropdown e bottone raggiungibili (se erano disabilitati)
         self._view.dd_stazione.disabled = False
